@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Place for Amina ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #542b3a;
+    overflow-x: hidden;
+    background: transparent;
+    position: relative;
+    isolation: isolate;
+}
+
+/* FULL WEBSITE BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(
+            rgba(40, 5, 25, 0.48),
+            rgba(40, 5, 25, 0.48)
+        ),
+        url("one.jpg") center center / cover no-repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+
+button, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+header {
+    background: rgba(105, 32, 64, 0.88);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ffd3e1;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 75px 8%;
+    text-align: center;
+    background: transparent;
+    scroll-margin-top: 90px;
+}
+
+h2 {
+    color: #ffe0eb;
+    font-size: 35px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 8px #000;
+}
+
+.description {
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+    color: white;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* HOMEPAGE */
+.hero {
+    min-height: 90vh;
+    background: transparent;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 20px;
+    text-shadow: 0 3px 12px #000;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 650px;
+    line-height: 1.7;
+    text-shadow: 0 2px 8px #000;
+}
+
+/* BUTTONS */
+.main-button {
+    background: white;
+    color: #8e3155;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    margin-top: 25px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.main-button:hover {
+    transform: scale(1.06);
+    background: #ffe0ea;
+}
+
+/* ABOUT */
+.about-box {
+    background: rgba(255, 255, 255, 0.93);
+    max-width: 800px;
+    margin: 30px auto 0;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #0003;
+}
+
+.about-box .description {
+    color: #542b3a;
+    text-shadow: none;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #0005;
+    border: 3px solid white;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* LOVE LETTERS */
+.letter-controls {
+    margin: 25px auto;
+}
+
+select {
+    padding: 12px 18px;
+    border: 1px solid #d88ca8;
+    border-radius: 12px;
+    background: white;
+    color: #71304b;
+    max-width: 100%;
+}
+
+.letter-list {
+    max-width: 800px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.letter-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.letter-card summary {
+    cursor: pointer;
+    color: #9e3c62;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.letter-card p {
+    margin-top: 18px;
+    line-height: 1.9;
+    white-space: pre-line;
+    font-size: 17px;
+    color: #542b3a;
+}
+
+.letter-card[dir="rtl"] {
+    text-align: right;
+}
+
+/* JOURNEY */
+.journey {
+    background: rgba(255, 229, 237, 0.65);
+}
+
+.journey h2 {
+    color: #8e3155;
+    text-shadow: none;
+}
+
+.journey-box {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.journey-box h3 {
+    color: #9e3c62;
+    margin-bottom: 12px;
+}
+
+/* SURPRISE */
+.surprise {
+    background: rgba(142, 49, 85, 0.78);
+    color: white;
+}
+
+.surprise h2 {
+    color: white;
+}
+
+#surpriseMessage {
+    display: none;
+    max-width: 650px;
+    margin: 25px auto 0;
+    font-size: 21px;
+    line-height: 1.8;
+    padding: 20px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(84, 43, 58, 0.92);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8eb7;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 2;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    h2 {
+        font-size: 29px;
+    }
+
+    .gallery img {
+        height: 240px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .about-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">❤️ For Amina</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#letters">Love Letters</a>
+        <a href="#journey">Our Journey</a>
+    </nav>
+</header>
+
+<!-- HOMEPAGE -->
+<section class="hero" id="home">
+
+    <h1>A Special Place for Amina ❤️</h1>
+
+    <p>
+        Some people make life more beautiful just by being part of it.
+        This little website is dedicated to someone truly special.
+    </p>
+
+    <button class="main-button" onclick="openWebsite()">
+        Open Your Special Gift 💖
+    </button>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2>About You, Amina 🌹</h2>
+
+    <div class="about-box">
+
+        <p class="description">
+            Amina, you are a beautiful part of my story.
+            Your presence brings happiness, your kindness makes
+            ordinary moments special, and your smile is a lovely
+            reminder that life has beautiful things to offer.
+
+            <br><br>
+
+            This website is a small way of appreciating you
+            and reminding you that you are special.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+
+    <h2>Our Beautiful Memories 🥰📸</h2>
+
+    <p class="description">
+        Every picture holds a memory. Add your favourite pictures below.
+    </p>
+
+    <div class="gallery">
+
+        <img src="1.jpg" alt="Amina's photo">
+        <img src="2.jpg" alt="A special memory">
+        <img src="6.jpg" alt="Another special memory">
+        <img src="3.jpg" alt="Another special memory">
+        <img src="4.jpg" alt="Another special memory">
+        <img src="5.jpg" alt="Another special memory">
+
+
+
+    </div>
+
+</section>
+
+<!-- LOVE LETTERS -->
+<section id="letters">
+
+    <h2>Letters From My Heart 💌</h2>
+
+    <p class="description">
+        Choose your favourite language and open a letter.
+        Every word comes with appreciation and care.
+    </p>
+
+    <div class="letter-controls">
+
+        <select id="letterLanguage" onchange="displayLetters(this.value)">
+            <option value="en">English 🇬🇧</option>
+            <option value="ha">Hausa</option>
+            <option value="ar">Arabic 🇸🇦</option>
+        </select>
+
+    </div>
+
+    <div class="letter-list" id="letterList"></div>
+
+</section>
+
+<!-- OUR JOURNEY -->
+<section class="journey" id="journey">
+
+    <h2>Our Journey Together 💕😘</h2>
+
+    <div class="journey-box">
+
+        <h3>April 2025</h3>
+
+        <p>
+            A beautiful chapter of our story began.
+            Since then, we have shared moments, memories,
+            conversations, and experiences worth appreciating.
+        </p>
+
+        <br>
+
+        <p>
+            <strong>
+                May our story continue with happiness,
+                honesty, patience, and understanding. ❤️❤️‍🩹
+            </strong>
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SURPRISE -->
+<section class="surprise">
+
+    <h2>A Little Surprise for You 🎁</h2>
+
+    <p class="description">
+        There is something special I want you to read.
+    </p>
+
+    <button class="main-button" onclick="showSurprise()">
+        Open My Surprise ❤️
+    </button>
+
+    <p id="surpriseMessage">
+        My Dearest Amina ❤️🌹
+
+You are one of the most beautiful parts of my life. Every conversation, every smile, and every moment we share means more to me than words can explain.
+I may not be perfect, but I promise to always appreciate you, respect you, and keep creating beautiful memories with you.
+Never stop smiling, never give up on your dreams, and always remember that you are special to me.
+Thank you for being you, Amina. ❤️
+Yours, Abdurrahman. 💕
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    Made with love ❤️ Especially for Amina.
+
+    <br><br>
+
+    <span>May happiness always find you.</span>
+
+</footer>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" autoplay loop preload="auto">
+    <source src="Kalaman Soyayya.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* HOMEPAGE BUTTON */
+function openWebsite() {
+    document.getElementById("about").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* SURPRISE BUTTON */
+function showSurprise() {
+    document.getElementById("surpriseMessage").style.display = "block";
+}
+
+/* BACKGROUND MUSIC */
+const music = document.getElementById("backgroundMusic");
+
+music.volume = 0.7;
+
+music.play().catch(() => {
+    // Browser may block automatic music playback.
+});
+
+function startMusicAfterInteraction() {
+    music.play().catch(() => {});
+}
+
+document.addEventListener("pointerdown", startMusicAfterInteraction, {
+    once: true
+});
+
+document.addEventListener("keydown", startMusicAfterInteraction, {
+    once: true
+});
+
+/* LOVE LETTERS IN THREE LANGUAGES */
+const loveLetters = {
+
+    en: [
+        {
+            title: "Amina, You Are Special ❤️",
+            body: `My dear Amina,
+
+I want you to know that you are someone I truly appreciate.
+Your presence makes ordinary days feel beautiful, and every
+conversation with you gives me another reason to smile.
+
+I may not always have the perfect words, but I hope my actions
+show you how much I value you.
+
+You deserve happiness, peace, respect, and genuine care.
+Never forget how special you are.
+
+With appreciation,
+Someone who values you ❤️`
+        },
+
+        {
+            title: "A Message From My Heart 💌",
+            body: `Amina,
+
+Sometimes the simplest moments become the most beautiful
+memories. A little conversation, a shared laugh, or a kind
+message can make an ordinary day unforgettable.
+
+Thank you for being part of my story.
+I hope life brings you countless reasons to smile.
+
+You deserve beautiful things. 🌹`
+        },
+
+        {
+            title: "My Wish for You 🌷",
+            body: `My dear Amina,
+
+My wish for you is simple: may your days be filled with
+happiness, your heart with peace, and your future with success.
+
+Whenever life becomes difficult, remember that you are capable
+of achieving wonderful things.
+
+Keep believing in yourself, keep smiling, and never stop
+being the wonderful person you are. ❤️`
+        },
+
+        {
+            title: "You Are My Favourite Person 💖",
+            body: `My beautiful Amina,
+
+If I could give you one thing in this world, it would be the
+ability to see yourself through my eyes. Then you would
+understand how much you are appreciated.
+
+You have a special place in my heart, not because you are
+perfect, but because there is something about you that makes
+ordinary moments feel meaningful.
+
+I don't promise that every day will be perfect, but I hope
+we can always choose honesty, patience, respect, and
+understanding.
+
+Thank you for being part of my story. I hope this little
+website reminds you that someone is wishing you happiness
+today and always.
+
+You are truly special, Amina. ❤️🌹`
+        }
+    ],
+
+    ha: [
+        {
+            title: "Amina, Kina Da Muhimmanci ❤️",
+            body: `Ya ke Amina,
+
+Ina so ki sani cewa kina da matukar muhimmanci a gare ni.
+Kasancewarki tana sanya ranaku su zama masu dadi, kuma
+hirarmu tana bani dalilin yin murmushi.
+
+Ko da ba kullum nake samun kalmomin da suka dace ba,
+ina fatan ayyukana za su nuna miki irin darajar da nake baki.
+
+Kin cancanci farin ciki, kwanciyar hankali, girmamawa
+da kulawa ta gaskiya.
+
+Ki tuna cewa kina da muhimmanci sosai. ❤️`
+        },
+
+        {
+            title: "Sako Daga Zuciyata 💌",
+            body: `Amina,
+
+Wasu kananan abubuwa ne suke zama manyan abubuwan tunawa.
+Karamar hira, dariya tare, ko sako mai dadi na iya sanya
+rana ta zama ta musamman.
+
+Na gode da kasancewarki cikin labarina.
+Ina yi miki fatan samun dalilai da yawa na farin ciki.
+
+Allah Ya sanya alheri a rayuwarki. 🌹`
+        },
+
+        {
+            title: "Burina A Gare Ki 🌷",
+            body: `Ya ke Amina,
+
+Burina a gare ki shi ne ki kasance cikin farin ciki,
+zuciyarki ta samu kwanciyar hankali, kuma makomarki
+ta kasance mai albarka.
+
+Idan rayuwa ta yi wahala, ki tuna cewa kina da karfin
+cimma abubuwa masu kyau.
+
+Ki ci gaba da murmushi, ki yarda da kanki,
+kuma kada ki daina kasancewa mutumin kirki. ❤️`
+        },
+
+        {
+            title: "Ke Ce Ta Musamman A Gare Ni 💖",
+            body: `Ya ke Amina ta,
+
+Da ace zan iya baki kyauta guda daya a duniya,
+da na baki damar ganin kanki ta idona. Da kin fahimci
+irin darajar da kike da ita a gare ni.
+
+Kina da matsayi na musamman a zuciyata. Ba wai don
+kin cika komai ba, amma saboda akwai wani abu a tare da ke
+da yake sanya lokuta na yau da kullum su zama masu ma'ana.
+
+Ba na cewa kowace rana za ta kasance cikakkiya,
+amma ina fatan za mu kasance masu gaskiya, hakuri,
+girmamawa da fahimtar juna.
+
+Na gode da kasancewarki cikin labarina.
+Ina yi miki fatan farin ciki a yau da kullum.
+
+Kin kasance ta musamman, Amina. ❤️🌹`
+        }
+    ],
+
+    ar: [
+        {
+            title: "أمينة، أنتِ مميزة ❤️",
+            body: `عزيزتي أمينة،
+
+أريدكِ أن تعرفي أنكِ شخص له مكانة جميلة في حياتي.
+وجودكِ يجعل الأيام العادية أكثر جمالاً، وحديثكِ
+يمنحني سبباً آخر للابتسام.
+
+أتمنى لكِ السعادة والراحة والاحترام والاهتمام الصادق.
+لا تنسي أبداً أنكِ إنسانة مميزة.
+
+مع كل التقدير ❤️`
+        },
+
+        {
+            title: "رسالة من قلبي 💌",
+            body: `أمينة،
+
+أحياناً تصبح اللحظات البسيطة أجمل الذكريات.
+محادثة صغيرة أو ضحكة أو رسالة لطيفة
+قد تجعل اليوم العادي جميلاً لا يُنسى.
+
+شكراً لأنكِ جزء من قصتي.
+أتمنى أن تجدي دائماً أسباباً كثيرة للابتسام. 🌹`
+        },
+
+        {
+            title: "أمنيتي لكِ 🌷",
+            body: `عزيزتي أمينة،
+
+أمنيتي لكِ بسيطة: أن تمتلئ أيامكِ بالسعادة،
+وقلبكِ بالطمأنينة، ومستقبلكِ بالنجاح.
+
+عندما تصبح الحياة صعبة، تذكري أنكِ قادرة
+على تحقيق أشياء رائعة.
+
+استمري في الابتسام والإيمان بنفسكِ. ❤️`
+        },
+
+        {
+            title: "أنتِ شخص مميز جداً 💖",
+            body: `أمينتي الجميلة،
+
+لو استطعت أن أهديكِ شيئاً واحداً في هذا العالم،
+لأهديتكِ القدرة على رؤية نفسكِ بعينيّ.
+عندها ستعرفين كم أنتِ شخص يستحق التقدير.
+
+لكِ مكانة خاصة في قلبي، ليس لأنكِ كاملة،
+بل لأن وجودكِ يجعل اللحظات العادية ذات معنى جميل.
+
+لا أعدكِ أن يكون كل يوم مثالياً، لكنني أتمنى
+أن نختار دائماً الصدق والصبر والاحترام والتفاهم.
+
+شكراً لأنكِ جزء من قصتي.
+أتمنى لكِ السعادة اليوم ودائماً.
+
+أنتِ مميزة حقاً يا أمينة. ❤️🌹`
+        }
+    ]
+
+};
+
+/* DISPLAY LETTERS */
+function displayLetters(language) {
+
+    const list = document.getElementById("letterList");
+
+    list.innerHTML = "";
+
+    const letters = loveLetters[language] || loveLetters.en;
+
+    letters.forEach(letter => {
+
+        const card = document.createElement("details");
+
+        card.className = "letter-card";
+
+        card.dir = language === "ar" ? "rtl" : "ltr";
+
+        const title = document.createElement("summary");
+
+        title.textContent = letter.title;
+
+        const body = document.createElement("p");
+
+        body.textContent = letter.body;
+
+        card.appendChild(title);
+        card.appendChild(body);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+/* SHOW ENGLISH LETTERS FIRST */
+displayLetters("en");
+
+/* FLOATING HEARTS */
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+
+}
+
+setInterval(createHeart, 1000);
+
+</script>
+
+</body>
+</html>
